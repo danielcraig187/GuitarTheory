@@ -1,0 +1,14 @@
+{
+  "name": "guitar-theory-trainer",
+  "productName": "Guitar Theory Trainer",
+  "version": "1.0.0",
+  "description": "Guitar theory lessons graded live from your guitar",
+  "main": "electron-main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
