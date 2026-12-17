@@ -688,8 +688,23 @@ function show(id) {
     }
   }
   renderNav(); placeGateMarks();
+  pinFretboard(main);
   window.scrollTo(0, 0);
 }
+
+// Tablet / narrower screens: lift the page's fretboard to just under the title and keep it
+// on screen while the lesson text and exercises scroll underneath.
+const PIN_MQ = matchMedia('(max-width:1600px)');
+function pinFretboard(main) {
+  if (!PIN_MQ.matches) return;
+  const fbs = main.querySelector('.fbsticky');
+  if (!fbs) return;
+  const head = main.querySelector('.pagehead');
+  const anchor = head && head.parentNode === main ? head.nextSibling : main.firstChild;
+  main.insertBefore(fbs, anchor);
+  fbs.classList.add('pinned');
+}
+PIN_MQ.addEventListener('change', () => show(currentChapter));
 // pre-count exercises per chapter so the nav badges are right from the start
 function precount() {
   const keep = document.getElementById('main');

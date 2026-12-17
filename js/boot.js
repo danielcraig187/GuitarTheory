@@ -37,3 +37,7 @@ async function keepAwake() {
 }
 document.addEventListener('visibilitychange', keepAwake);
 setInterval(keepAwake, 5000);
+
+/* ---- header height, so the pinned fretboard sits right under it ---- */
+function setHdrH() { document.documentElement.style.setProperty('--hdrH', document.querySelector('header').offsetHeight + 'px'); }
+setHdrH(); addEventListener('resize', setHdrH);
