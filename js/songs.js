@@ -80,7 +80,7 @@ function renderSongsRoute(main, id) {
 
   const head = h(`<h2>Song builder · A minor pentatonic</h2><p class="sub">Up to seven chords from the key of A minor / C major, each played as a triad. The scale stays on the neck so you can see which notes of every chord sit inside A minor pentatonic.</p>`);
   head.classList.add('pagehead'); main.appendChild(head);
-  const cols = document.createElement('div'); cols.className = 'cols';
+  const cols = document.createElement('div'); cols.className = 'cols songpage';
   const L = document.createElement('div'); L.className = 'lesson songctl';
   const W = document.createElement('div'); W.className = 'work';
   cols.append(L, W); main.appendChild(cols);
@@ -110,7 +110,7 @@ function renderSongsRoute(main, id) {
   block.insertBefore(ctl, block.firstChild);
   block.insertBefore(slotsEl, block.firstChild);
   W.appendChild(block);
-  W.appendChild(h(`<p class="note">Dots are A minor pentatonic (R = A). Each slot's triad is ringed in that slot's colour; the selected slot's ring is the boldest. Triad notes outside the pentatonic scale (B from G and Bdim, F from Dm and F) show as small grey dots. Those are the notes to treat with care when you solo over that chord.</p>`));
+  W.appendChild(h(`<p class="note">Pale dots are A minor pentatonic (pale orange = A). The selected chord's triad is shown as solid dots in its slot's colour, labelled from the chord's own root, with a band joining its three notes. The other chords are ringed and banded in their colours. A small grey dot inside a ring is a chord note outside the pentatonic scale (B in G and Bdim, F in Dm and F): treat those with care when you solo over that chord.</p>`));
 
   const q = s => L.querySelector(s);
   const touch = () => {
@@ -157,32 +157,38 @@ function renderSongsRoute(main, id) {
 
   function drawBoard() {
     const list = new Map();
-    keyNotesAll(PENT_KEY).forEach(n => list.set(n.s + '-' + n.f, n));
-    if (song.fullMinor) keyNotesAll(NATMIN_KEY).forEach(n => { if (!list.has(n.s + '-' + n.f)) list.set(n.s + '-' + n.f, Object.assign(n, {cls:'faint'})); });
-    // triad notes outside the pentatonic still need a dot to ring
-    const rings = new Map();
-    song.slots.forEach((slot, i) => {
-      const t = slotTriad(slot);
-      if (!t || (song.focusOnly && i !== sel)) return;
-      t.pairs.forEach(([s, f]) => {
-        const k = s + '-' + f;
-        if (!list.has(k)) list.set(k, Object.assign(mkN(s, f, NATMIN_KEY), {cls:'faint outside'}));
-        if (!rings.has(k)) rings.set(k, []);
-        rings.get(k).push(i);
-      });
-    });
+    // the scale sits quietly underneath so the chords stand out
+    keyNotesAll(PENT_KEY).forEach(n => list.set(n.s + '-' + n.f, Object.assign(n, {cls:n.iv === 'R' ? 'pale proot' : 'pale'})));
+    if (song.fullMinor) keyNotesAll(NATMIN_KEY).forEach(n => { if (!list.has(n.s + '-' + n.f)) list.set(n.s + '-' + n.f, Object.assign(n, {cls:'pale extra'})); });
+    const shown = song.slots.map((slot, i) => ({i, t:slotTriad(slot), slot})).filter(x => x.t && (!song.focusOnly || x.i === sel));
+    // notes of the other chords that fall outside the scale still need a dot to ring
+    shown.forEach(({t}) => t.pairs.forEach(([s, f]) => { const k = s + '-' + f; if (!list.has(k)) list.set(k, Object.assign(mkN(s, f, NATMIN_KEY), {cls:'pale outside'})); }));
+    // the selected chord: solid dots in its colour, labelled from the chord's own root
+    const cur = shown.find(x => x.i === sel);
+    if (cur) {
+      const c = SB_BY_SYM[cur.slot.chord], ck = mkKey(cur.slot.chord.replace(/m|dim/g, ''), c.q);
+      cur.t.pairs.forEach(([s, f]) => list.set(s + '-' + f, Object.assign(mkN(s, f, ck), {color:SB_COLORS[sel], cls:'chordsel'})));
+    }
     fb.setNotes([...list.values()]);
+    // shape bands behind the dots join each triad's three notes
+    if (fb.bandLayer) fb.bandLayer.remove();
+    fb.bandLayer = svgEl('g', {class:'sbbands'});
+    fb.svg.insertBefore(fb.bandLayer, fb.dotLayer);
+    const order = shown.slice().sort((a, b) => (a.i === sel) - (b.i === sel));
+    order.forEach(({i, t}) => {
+      const pts = t.pairs.slice().sort((a, b) => a[0] - b[0]).map(([s, f]) => `${fb.x(f)},${fb.y(s)}`).join(' ');
+      svgEl('polyline', {points:pts, fill:'none', stroke:SB_COLORS[i], 'stroke-width':i === sel ? 34 : 26, 'stroke-linecap':'round', 'stroke-linejoin':'round', opacity:i === sel ? 0.3 : 0.16}, fb.bandLayer);
+    });
+    // rings for the other chords (outside the selected chord's dot where they share a note)
     if (fb.ringLayer) fb.ringLayer.remove();
     fb.ringLayer = svgEl('g', {class:'sbrings'}, fb.svg);
-    rings.forEach((slotsHere, k) => {
-      const [s, f] = k.split('-').map(Number);
-      // the selected slot gets the inner ring; others stack outwards
-      slotsHere.sort((a, b) => (b === sel) - (a === sel) || a - b);
-      slotsHere.slice(0, 3).forEach((si, n) => {
-        svgEl('circle', {cx:fb.x(f), cy:fb.y(s), r:16.5 + n * 4, fill:'none', stroke:SB_COLORS[si], 'stroke-width':si === sel ? 4 : 2.6,
-          opacity:si === sel || si === playingSlot ? 1 : 0.8}, fb.ringLayer);
-      });
-    });
+    const stack = new Map();
+    if (cur) cur.t.pairs.forEach(([s, f]) => stack.set(s + '-' + f, 1));
+    shown.filter(x => x.i !== sel).forEach(({i, t}) => t.pairs.forEach(([s, f]) => {
+      const k = s + '-' + f, n = stack.get(k) || 0; stack.set(k, n + 1);
+      if (n > 2) return;
+      svgEl('circle', {cx:fb.x(f), cy:fb.y(s), r:14 + n * 4.5, fill:'none', stroke:SB_COLORS[i], 'stroke-width':3.5, opacity:i === playingSlot ? 1 : 0.95}, fb.ringLayer);
+    }));
   }
   const drawAll = () => { drawSlots(); drawBoard(); };
 

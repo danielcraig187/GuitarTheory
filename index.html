@@ -241,7 +241,8 @@ nav a.sub > span{display:flex}
 .songctl select{font:inherit;padding:6px 8px}
 .songctl .savestate{color:var(--good);font-size:14px;margin-left:auto}
 button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
-.sbslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:8px;margin:2px 0 8px}
+.sbslots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:2px 0 8px}
+@media(max-width:1150px){.sbslots{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sbslot{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:3px;background:#fff;padding:7px 8px;cursor:pointer;min-width:0}
 .sbslot.sel{box-shadow:0 0 0 2px var(--c);background:#fffdf8}
 .sbslot.playing{box-shadow:0 0 0 3px var(--c)}
@@ -259,10 +260,23 @@ button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .sbslot .barsrow button{flex:1;padding:2px 0;font-size:13px}
 .sbslot .barsrow button.on{background:var(--c);border-color:var(--c);color:#fff}
 .sbctl{margin:4px 0 2px;gap:10px}
+.cols.songpage{grid-template-columns:1fr;gap:10px}
+.cols.songpage > .work{order:-1}
+.cols.songpage > .lesson{display:grid;grid-template-columns:minmax(320px,480px) minmax(0,1fr);gap:0 20px;align-items:start}
+@media(max-width:1100px){.cols.songpage > .lesson{grid-template-columns:1fr}}
 .sbctl label{font-size:15px}
 .songfb .exlegend{display:none}
-.songfb svg.fb .dot.outside circle{r:7px;fill:#bbb}
+.songfb svg.fb .dot.pale circle{r:10px;fill:#e4e7ed;stroke:#fff}
+.songfb svg.fb .dot.pale text{fill:#6b7280;font-size:10.5px}
+.songfb svg.fb .dot.pale.proot circle{fill:#fcd9b0}
+.songfb svg.fb .dot.pale.proot text{fill:#b0600a}
+.songfb svg.fb .dot.pale.extra circle{fill:#f1f2f5}
+.songfb svg.fb .dot.pale.extra text{fill:#a3a8b3}
+.songfb svg.fb .dot.outside circle{r:6px;fill:#9aa0aa}
 .songfb svg.fb .dot.outside text{display:none}
+.songfb svg.fb .dot.chordsel circle{r:15px;stroke:#fff;stroke-width:2.5}
+.songfb svg.fb .dot.chordsel text{fill:#fff;font-size:14px}
+.songfb svg.fb .sbbands{pointer-events:none}
 .songfb svg.fb .sbrings{pointer-events:none}
 </style>
 
