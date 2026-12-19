@@ -11,7 +11,7 @@ const SB_CHORDS = [
   {sym:'Em', q:'min', rn:'v'}, {sym:'F', q:'maj', rn:'VI'}, {sym:'G', q:'maj', rn:'VII'},
 ];
 const SB_BY_SYM = Object.fromEntries(SB_CHORDS.map(c => [c.sym, c]));
-const SB_COLORS = ['#e6194b', '#1f9e4a', '#2f6fde', '#f58231', '#8e2bd1', '#0fb5c9', '#e0249a'];
+const SB_COLORS = ['#e53935', '#f57c00', '#d4a20a', '#2e9e48', '#1e74d9', '#4b3bb8', '#9c3fd1'];  // red, orange, yellow, green, blue, indigo, violet
 const SB_SLOTS = 7;
 const SB_BARS = [[0.5, '½ bar'], [1, '1 bar'], [2, '2 bars']];
 const PENT_KEY = mkKey('A', 'minpent');
