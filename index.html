@@ -233,6 +233,31 @@ nav a.sub > span{display:flex}
   nav a{padding:11px 22px}
   svg.fb .dot{cursor:pointer}
 }
+
+/* ---- song builder ---- */
+.songctl .fld{display:block;font-weight:700;margin:6px 0}
+.songctl .fld input,.songctl .fld textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:3px}
+.songctl .chords{font-size:20px;letter-spacing:.5px}
+.songctl select{font:inherit;padding:6px 8px}
+.songctl .row label{font-size:16px}
+.songctl .savestate{color:var(--good);font-size:14px;margin-left:auto}
+.songctl .keysug .chip{display:inline-block;margin:3px 2px;padding:3px 12px}
+.note.bad{color:var(--bad)}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.songstrip{margin:4px 0 6px}
+.songstrip .chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.songstrip .chip{font-size:18px;padding:6px 16px}
+.songcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 14px}
+.songcard{cursor:pointer;margin:8px 0}
+.songcard.sel{border-color:var(--accent);box-shadow:0 0 0 2px #f6921855}
+.songcard .cname{font-size:22px}
+.songcard select{width:100%;font:inherit;font-size:15px;padding:6px;margin:8px 0 6px}
+.songcard .tabline code{font-size:14px;color:var(--muted)}
+.songcard .tabline b{color:var(--text);margin-right:2px}
+.songfb .exlegend{display:none}
+.songfb svg.fb .dot.songshape circle{r:16px;stroke:#222;stroke-width:2.5}
+.songfb svg.fb .dot.songshape text{font-size:14px}
+.songfb svg.fb .dot.chordtone circle{stroke-width:2.5}
 </style>
 
 </head>
@@ -263,6 +288,7 @@ nav a.sub > span{display:flex}
 <script src="js/lessons-harmony.js"></script>
 <script src="js/lessons-chords.js"></script>
 <script src="js/order.js"></script>
+<script src="js/songs.js"></script>
 <script src="js/boot.js"></script>
 
 </body>

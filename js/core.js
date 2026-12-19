@@ -666,8 +666,9 @@ function renderNav() {
   nav.innerHTML = html;
 }
 function show(id) {
-  if (!id.startsWith('L/') && !CHAPTERS.find(c => c.id === id)) id = 'setup';
+  if (!id.startsWith('L/') && !/^songs(\/|$)/.test(id) && !CHAPTERS.find(c => c.id === id)) id = 'setup';
   if (activeEx) activeEx.stop();
+  if (typeof songPageCleanup === 'function' && songPageCleanup) { songPageCleanup(); songPageCleanup = null; }
   allFretboards.clear();
   tunerUpdate = null; jamHandler && noteListeners.delete(jamHandler); jamHandler = null;
   Seq.listeners.clear();
@@ -676,6 +677,8 @@ function show(id) {
   exerciseRegistry = [];
   if (id.startsWith('L/')) {
     renderLessonRoute(main, id);
+  } else if (/^songs(\/|$)/.test(id)) {
+    renderSongsRoute(main, id);
   } else {
     TONAL = null;
     CHAPTERS.find(c => c.id === id).render(main);

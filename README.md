@@ -42,3 +42,15 @@ Every exercise listens for each note in turn and gives stars (3 = no mistakes). 
 - Mouse input mode lets you try everything without a guitar.
 - Space stops the current exercise. Metronome and tempo are in the top bar.
 
+
+## Song builder
+
+Open it from **Tools → Song builder** at the bottom of the menu.
+
+- Type a song's chords, e.g. `Am*2 F C G`. Add `*2` to make a chord last two bars.
+- Each chord gets a shape: an open chord, a CAGED shape (E, A, D, C or G) or a triad on any three strings. Choose one in the chord's card.
+- Or use **Arrange**: pick a style and a fret, and it gives every chord a shape near that fret, each staying close to the one before.
+- Pick a soloing scale. The app suggests keys that hold all of the chords.
+- The fretboard shows the selected chord's shape, the scale in grey, and that chord's notes across the neck with purple rings.
+- **Play along** runs a backing band through the song at the bpm in the header, and the fretboard follows the chords.
+- Songs save automatically in the browser. **Duplicate** and **Delete** are on the page, and songs are included in Export / Import progress.

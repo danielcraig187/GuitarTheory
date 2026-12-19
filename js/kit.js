@@ -24,7 +24,7 @@ function lessonProgress(lid) {
 function renderLibraryNav() {
   const nav = document.getElementById('nav');
   const cur = currentChapter;
-  const inCourse = !cur.startsWith('L/') && cur !== 'setup';
+  const inCourse = !cur.startsWith('L/') && !cur.startsWith('songs') && cur !== 'setup';
   const curLid = cur.startsWith('L/') ? cur.split('/')[1] : null;
   const curCat = curLid ? LESSON_BY_ID[curLid]?.cat : inCourse ? 'First scales' : null;
   const courseIds = CHAPTERS.filter(c => c.id !== 'setup').flatMap(c => chapterExercises[c.id] || []);
@@ -56,6 +56,7 @@ function renderLibraryNav() {
     });
     html += `</details>`;
   });
+  if (typeof songsNav === 'function') html += songsNav(cur);
   html += `<div class="navfoot"><button class="small" onclick="exportProgress()">⤓ Export progress</button><button class="small" onclick="importProgress()">⤒ Import</button></div>`;
   nav.innerHTML = html;
   const act = nav.querySelector('a.active'); if (act && act.scrollIntoViewIfNeeded) act.scrollIntoViewIfNeeded();
