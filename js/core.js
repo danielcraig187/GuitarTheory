@@ -701,7 +701,7 @@ const PIN_MQ = matchMedia('(max-width:1600px)');
 function pinFretboard(main) {
   if (!PIN_MQ.matches) return;
   const fbs = main.querySelector('.fbsticky');
-  if (!fbs) return;
+  if (!fbs || fbs.classList.contains('songfb')) return;
   const head = main.querySelector('.pagehead');
   const anchor = head && head.parentNode === main ? head.nextSibling : main.firstChild;
   main.insertBefore(fbs, anchor);

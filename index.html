@@ -237,27 +237,33 @@ nav a.sub > span{display:flex}
 /* ---- song builder ---- */
 .songctl .fld{display:block;font-weight:700;margin:6px 0}
 .songctl .fld input,.songctl .fld textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:3px}
-.songctl .chords{font-size:20px;letter-spacing:.5px}
+.songctl textarea.notes{font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:16px;line-height:1.45;white-space:pre;overflow-x:auto}
 .songctl select{font:inherit;padding:6px 8px}
-.songctl .row label{font-size:16px}
 .songctl .savestate{color:var(--good);font-size:14px;margin-left:auto}
-.songctl .keysug .chip{display:inline-block;margin:3px 2px;padding:3px 12px}
-.note.bad{color:var(--bad)}
 button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
-.songstrip{margin:4px 0 6px}
-.songstrip .chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.songstrip .chip{font-size:18px;padding:6px 16px}
-.songcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 14px}
-.songcard{cursor:pointer;margin:8px 0}
-.songcard.sel{border-color:var(--accent);box-shadow:0 0 0 2px #f6921855}
-.songcard .cname{font-size:22px}
-.songcard select{width:100%;font:inherit;font-size:15px;padding:6px;margin:8px 0 6px}
-.songcard .tabline code{font-size:14px;color:var(--muted)}
-.songcard .tabline b{color:var(--text);margin-right:2px}
+.sbslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:8px;margin:2px 0 8px}
+.sbslot{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:3px;background:#fff;padding:7px 8px;cursor:pointer;min-width:0}
+.sbslot.sel{box-shadow:0 0 0 2px var(--c);background:#fffdf8}
+.sbslot.playing{box-shadow:0 0 0 3px var(--c)}
+.sbslot.empty{opacity:.75}
+.sbslot .sbtop{display:flex;align-items:center;gap:6px}
+.sbslot .sw{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.sbslot select{font:inherit;font-size:15px;padding:4px;min-width:0;flex:1;width:100%}
+.sbslot .csel{font-weight:700;font-size:17px}
+.sbslot .trirow{display:flex;gap:4px;margin-top:6px;align-items:center}
+.sbslot .trirow button{padding:2px 8px;flex:none}
+.sbslot .trirow select{font-size:13px}
+.sbslot .trinote{font-size:13px;color:var(--text);margin:5px 0 4px;min-height:18px}
+.sbslot .trinote span{color:var(--muted)}
+.sbslot .barsrow{display:flex;gap:3px}
+.sbslot .barsrow button{flex:1;padding:2px 0;font-size:13px}
+.sbslot .barsrow button.on{background:var(--c);border-color:var(--c);color:#fff}
+.sbctl{margin:4px 0 2px;gap:10px}
+.sbctl label{font-size:15px}
 .songfb .exlegend{display:none}
-.songfb svg.fb .dot.songshape circle{r:16px;stroke:#222;stroke-width:2.5}
-.songfb svg.fb .dot.songshape text{font-size:14px}
-.songfb svg.fb .dot.chordtone circle{stroke-width:2.5}
+.songfb svg.fb .dot.outside circle{r:7px;fill:#bbb}
+.songfb svg.fb .dot.outside text{display:none}
+.songfb svg.fb .sbrings{pointer-events:none}
 </style>
 
 </head>
